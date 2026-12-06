@@ -260,3 +260,8 @@ html:not(.snow-on) .snow-ink { display:none; }
 .visit-route:hover { background:#23463c; }
 @media(max-width:850px) { .visit-guide { grid-template-columns:1fr; } .visit-card { padding:20px; } }
 
+
+/* Secondary visual setting: below the hero illustration, never over it. */
+.hero-snow-control { display:flex; justify-content:flex-end; padding-top:10px; }
+.hero-snow-control .snow-toggle { margin:0; min-height:40px; padding:6px 12px; }
+@media print { .hero-snow-control { display:none; } }
