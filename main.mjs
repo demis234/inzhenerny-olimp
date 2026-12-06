@@ -228,7 +228,7 @@ async function submitApplication(event) {
   }
 }
 
-const registrationTestMode = true;
+const registrationTestMode = false;
 const registrationStart = Date.parse('2026-12-07T00:00:00+03:00');
 const registrationEnd = Date.parse('2026-12-14T00:00:00+03:00');
 
