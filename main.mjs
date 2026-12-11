@@ -1,4 +1,4 @@
-import {tracks, memberSlots, validateApplication} from './shared.mjs';
+import {tracks, memberSlots, validateApplication} from './shared.mjs?schools=20261211-deadline15';
 
 function setupSnowfall() {
   const layer = document.querySelector('#snowfall');
@@ -134,6 +134,10 @@ function createTrack(track) {
 const groups = Object.fromEntries(Object.keys(tracks).map(track => [track, createTrack(track)]));
 
 function updateGroups() {
+  const otherSchool = form.elements.school.value === '__other__';
+  document.querySelector('#school-other-field').hidden = !otherSchool;
+  form.elements['school-other'].disabled = !otherSchool;
+  form.elements['school-other'].required = otherSchool;
   for (const choice of choices) {
     const group = groups[choice.value];
     group.hidden = !choice.checked;
@@ -171,7 +175,7 @@ function showDemo() {
 function readForm() {
   const data = new FormData(form);
   return {
-    school: data.get('school'),
+    school: data.get('school') === '__other__' ? data.get('school-other') : data.get('school'),
     teacher: data.get('teacher'),
     email: data.get('email'),
     attested: data.get('attested') === 'on',
@@ -201,7 +205,7 @@ async function submitApplication(event) {
   showMessage();
   if (!registrationIsOpen()) {
     refreshRegistration();
-    return showMessage('Приём заявок проводится с 7 по 13 декабря 2026 года включительно.');
+    return showMessage('Приём заявок проводится с 7 по 15 декабря 2026 года включительно.');
   }
   const {value, error} = validateApplication(readForm());
   if (error) return showMessage(error);
@@ -230,7 +234,7 @@ async function submitApplication(event) {
 
 const registrationTestMode = false;
 const registrationStart = Date.parse('2026-12-07T00:00:00+03:00');
-const registrationEnd = Date.parse('2026-12-14T00:00:00+03:00');
+const registrationEnd = Date.parse('2026-12-16T00:00:00+03:00');
 
 function registrationIsOpen(now = Date.now()) {
   return now < registrationEnd && (registrationTestMode || now >= registrationStart);
@@ -242,7 +246,7 @@ function refreshRegistration() {
   status.textContent = registrationTestMode && now < registrationStart
     ? 'Тестовый приём заявок открыт'
     : now < registrationStart ? 'Регистрация откроется 7 декабря'
-    : open ? 'Приём заявок открыт до 13 декабря включительно'
+    : open ? 'Приём заявок открыт до 15 декабря включительно'
     : 'Приём заявок завершён';
   form.hidden = !open || !done.hidden;
 }
